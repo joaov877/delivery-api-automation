@@ -42,7 +42,7 @@ jobs:
           cache-dependency-path: exemplo/package-lock.json
 
       - name: Instalar dependências
-        run: npm ci
+        run: npm install
 
       - name: Compilar projeto
         run: npm run build
@@ -64,7 +64,7 @@ jobs:
           cache-dependency-path: exemplo/package-lock.json
 
       - name: Instalar dependências
-        run: npm ci
+        run: npm install
 
       - name: Executar lint
         run: npm run lint
@@ -86,7 +86,7 @@ jobs:
           cache-dependency-path: exemplo/package-lock.json
 
       - name: Instalar dependências
-        run: npm ci
+        run: npm install
 
       - name: Executar testes
         run: npm test
