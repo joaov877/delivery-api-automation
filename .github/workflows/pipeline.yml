@@ -8,48 +8,64 @@ on:
     branches:
       - main
 
+defaults:
+  run:
+    working-directory: exemplo
+
 jobs:
   sast:
     name: 0. SAST (Segurança)
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout do código
         uses: actions/checkout@v4
+
       - name: Executar SAST com njsscan
         uses: ajinabraham/njsscan-action@master
         with:
-          args: '.'
+          args: exemplo
 
   build:
     name: 1. Build
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout do código
         uses: actions/checkout@v4
+
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
-          cache: 'npm'
+          node-version: 24
+          cache: npm
+          cache-dependency-path: exemplo/package-lock.json
+
       - name: Instalar dependências
-        run: npm install
-      - name: Compilar o projeto
+        run: npm ci
+
+      - name: Compilar projeto
         run: npm run build
 
   lint-and-quality:
     name: 2. Lint & Quality
     needs: build
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout do código
         uses: actions/checkout@v4
+
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
-          cache: 'npm'
+          node-version: 24
+          cache: npm
+          cache-dependency-path: exemplo/package-lock.json
+
       - name: Instalar dependências
-        run: npm install
+        run: npm ci
+
       - name: Executar lint
         run: npm run lint
 
@@ -57,15 +73,20 @@ jobs:
     name: 3. Test
     needs: build
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout do código
         uses: actions/checkout@v4
+
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
-          cache: 'npm'
+          node-version: 24
+          cache: npm
+          cache-dependency-path: exemplo/package-lock.json
+
       - name: Instalar dependências
-        run: npm install
+        run: npm ci
+
       - name: Executar testes
         run: npm test
